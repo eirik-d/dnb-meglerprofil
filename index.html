@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Meglerprofil for DNB Eiendom — FINN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --finn-blue:#0063FB;
+    --finn-light:#06BEFB;
+    --finn-ink:#12263F;
+    --finn-bg:#F4F8FE;
+    --finn-red:#E64B4B;
+    --border:#D8E3F2;
+    --muted:#6B7A90;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--finn-bg);color:var(--finn-ink);
+    font-family:'FINN Type','Inter',-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 40px 72px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+  .brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:20px}
+  .brand .dot{width:36px;height:36px;border-radius:8px;background:var(--finn-blue);display:grid;place-items:center;color:#fff;font-weight:900}
+  .meta{color:var(--muted);font-size:13px}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 32px;font-weight:800}
+  h1 span.hl{color:var(--finn-blue)}
+
+  section{background:#fff;border:1px solid var(--border);border-radius:18px;padding:32px;margin-bottom:20px}
+  section h2{font-size:22px;margin:0 0 20px;font-weight:800;letter-spacing:-.01em}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .stat{background:linear-gradient(180deg,#F0F6FF 0%,#E7F0FE 100%);border:1px solid #D0DEF4;border-radius:14px;padding:20px}
+  .stat .num{font-size:34px;font-weight:800;color:var(--finn-blue);letter-spacing:-.02em;line-height:1}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .stat.hero{background:linear-gradient(160deg,var(--finn-blue) 0%,#0044C0 100%);border:none;color:#fff}
+  .stat.hero .num{color:#fff;font-size:42px}
+  .stat.hero .lbl{color:#BFD5FF}
+
+  .row{display:grid;grid-template-columns:200px 1fr 60px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)}
+  .row:last-child{border-bottom:none}
+  .row .name{font-weight:700;font-size:14px}
+  .row .name small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+  .bar{background:#EEF2F9;border-radius:6px;height:16px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--finn-blue);border-radius:6px}
+  .bar.dnb .fill{background:var(--finn-red)}
+  .row .cnt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .reason{border:1px solid var(--border);border-radius:12px;padding:18px;background:#FFFBEC;border-color:#F5E29B}
+  .reason .r-num{font-size:32px;font-weight:800;color:#B8860B;letter-spacing:-.02em;line-height:1}
+  .reason .r-lbl{font-weight:700;margin-top:8px;font-size:14px}
+
+  .leads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .lead{border:1px solid var(--border);border-radius:12px;padding:18px;background:#fff}
+  .lead .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#E9F6EF;color:#0B7A3A;margin-bottom:10px}
+  .lead .tag.val{background:#FFF4D6;color:#7A5A00}
+  .lead .tag.both{background:#E6EFFF;color:var(--finn-blue)}
+  .lead .tag.geo{float:right;background:transparent;color:var(--muted);padding:3px 0}
+  .lead blockquote{margin:0;font-size:14px;color:#2C3E5D;font-style:italic}
+  .lead blockquote::before{content:"“";font-size:28px;color:var(--finn-light);line-height:0;position:relative;top:6px;margin-right:2px}
+
+  .callout{background:linear-gradient(160deg,#0063FB 0%,#003A9E 100%);color:#fff;border-radius:18px;padding:32px;margin-top:20px}
+  .callout h2{color:#fff;margin:0 0 20px;font-size:22px}
+  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .sc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px}
+  .sc.hero{background:#fff;color:var(--finn-ink)}
+  .sc .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#BFD5FF}
+  .sc.hero .k{color:var(--finn-blue)}
+  .sc .n{font-size:34px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+  .sc.hero .n{color:var(--finn-blue)}
+  .sc .u{font-size:13px;margin-top:2px;color:#DEEAFF}
+  .sc.hero .u{color:var(--finn-ink);font-weight:600}
+  .sc .d{font-size:12px;margin-top:10px;color:#BFD5FF}
+  .sc.hero .d{color:var(--muted)}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}
+  @media (max-width:780px){
+    .stats,.reasons,.scenarios{grid-template-columns:repeat(2,1fr)}
+    .leads{grid-template-columns:1fr}
+    .row{grid-template-columns:140px 1fr 50px}
+    h1{font-size:32px}
+    .wrap{padding:28px 20px 48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><div class="dot">F</div>FINN Eiendom</div>
+  <div class="meta">Underlag · DNB Eiendom · Aug 2026</div>
+</header>
+
+<h1>Ved å aktivere meglerprofil kan DNB forvente <span class="hl">500–700 varme leads</span> per år</h1>
+
+<section>
+  <h2>Markedet siste 12 måneder</h2>
+  <div class="stats">
+    <div class="stat hero"><div class="num">1,82</div><div class="lbl">leads / aktiv profil / år</div></div>
+    <div class="stat"><div class="num">54&nbsp;%</div><div class="lbl">reelt varme</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Slik ser leadene ut</h2>
+  <div class="leads">
+
+    <div class="lead">
+      <span class="tag val">Verdivurdering</span><span class="tag geo">Oslo</span>
+      <blockquote>Jeg planlegger å selge leiligheten min på T. og er på utkikk etter megler. Jeg ser at du har solgt flere leiligheter i området og lurer på om du kunne kommet innom for en verdivurdering.</blockquote>
+    </div>
+
+    <div class="lead">
+      <span class="tag both">Verdivurdering + salg</span><span class="tag geo">Stavanger</span>
+      <blockquote>Jeg ser at du nylig solgte en eiendom svært lik vår, i vårt nabolag. Vi tenker derfor at du er best posisjonert for å gjøre en verdivurdering også her.</blockquote>
+    </div>
+
+    <div class="lead">
+      <span class="tag both">Verdivurdering + salg</span><span class="tag geo">Oslo</span>
+      <blockquote>Jeg ser at du nylig har solgt en bolig i borettslaget jeg bor. Jeg vurderer å selge min bolig i B-oppgangen og er interessert i å høre dine tanker om verdivurdering og strategi.</blockquote>
+    </div>
+
+    <div class="lead">
+      <span class="tag val">Verdivurdering</span><span class="tag geo">Bergen</span>
+      <blockquote>Ser at du hadde et bra salg i Nygårdshøyden. Kunne du tenke deg å gjøre en e-takst på en tilsvarende leilighet i nærheten? Leiligheten skal på sikt selges.</blockquote>
+    </div>
+
+    <div class="lead">
+      <span class="tag both">Verdivurdering + salg</span><span class="tag geo">Kristiansand</span>
+      <blockquote>Stemmer det at du nylig meglet salg av en nabo-leilighet? Vi vurderer å selge og ønsker en verdivurdering. Vi vil også trenge e-takst mot banken.</blockquote>
+    </div>
+
+    <div class="lead">
+      <span class="tag">Salg</span><span class="tag geo">Trondheim</span>
+      <blockquote>Ønsker å åpne opp for salg — samboer og jeg flytter innen sommeren 2026. Tenkte å starte med megleren som solgte boligen da vi kjøpte.</blockquote>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Volumet vokser — og Meglerpromo lanseres snart</h2>
+  <svg viewBox="0 0 900 340" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+    <!-- Baseline -->
+    <line x1="60" y1="290" x2="840" y2="290" stroke="#D8E3F2" stroke-width="1.5"/>
+
+    <!-- Bar 1: H2 2025 (muted) -->
+    <rect x="130" y="180" width="160" height="110" rx="6" fill="#B8CDE9"/>
+    <text x="210" y="165" text-anchor="middle" fill="#12263F" font-size="46" font-weight="800" letter-spacing="-.02em">88</text>
+    <text x="210" y="315" text-anchor="middle" fill="#12263F" font-size="15" font-weight="700">H2 2025</text>
+    <text x="210" y="332" text-anchor="middle" fill="#6B7A90" font-size="12">leads / måned</text>
+
+    <!-- Growth arrow -->
+    <path d="M300,145 C 360,120 400,110 460,105" fill="none" stroke="#0063FB" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M455,98 L465,105 L457,113" fill="none" stroke="#0063FB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="345" y="72" width="70" height="26" rx="13" fill="#0063FB"/>
+    <text x="380" y="90" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">+65 %</text>
+
+    <!-- Bar 2: H1 2026 (FINN blue) -->
+    <rect x="400" y="110" width="160" height="180" rx="6" fill="#0063FB"/>
+    <text x="480" y="95" text-anchor="middle" fill="#0063FB" font-size="52" font-weight="800" letter-spacing="-.02em">145</text>
+    <text x="480" y="315" text-anchor="middle" fill="#12263F" font-size="15" font-weight="700">H1 2026</text>
+    <text x="480" y="332" text-anchor="middle" fill="#6B7A90" font-size="12">leads / måned</text>
+
+    <!-- Meglerpromo projection arrow -->
+    <path d="M575,90 C 620,70 660,55 700,45" fill="none" stroke="#FFDB2C" stroke-width="3" stroke-linecap="round" stroke-dasharray="1,0"/>
+    <path d="M695,38 L705,45 L697,53" fill="none" stroke="#FFDB2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bar 3: Meglerpromo (dashed outline) -->
+    <rect x="670" y="70" width="160" height="220" rx="6" fill="none" stroke="#0063FB" stroke-width="2.5" stroke-dasharray="7,5" opacity=".6"/>
+    <rect x="670" y="70" width="160" height="220" rx="6" fill="#FFDB2C" opacity=".18"/>
+    <text x="750" y="180" text-anchor="middle" fill="#0063FB" font-size="60" font-weight="800">↑</text>
+    <rect x="680" y="200" width="140" height="30" rx="6" fill="#FFDB2C"/>
+    <text x="750" y="220" text-anchor="middle" fill="#12263F" font-size="12" font-weight="800">MEGLERPROMO</text>
+    <text x="750" y="315" text-anchor="middle" fill="#12263F" font-size="15" font-weight="700">Fremover</text>
+    <text x="750" y="332" text-anchor="middle" fill="#6B7A90" font-size="12">lanseres snart</text>
+  </svg>
+  <p style="margin:20px 0 0;font-size:14px;color:var(--muted);text-align:center">
+    Antall leads per måned har økt <strong style="color:var(--finn-ink)">65 % fra H2 2025 til H1 2026</strong>. Meglerpromo vil løfte volumet ytterligere.
+  </p>
+</section>
+
+<div class="callout">
+  <h2>Hva DNB kan forvente ved aktivering av alle 555 meglere</h2>
+  <div class="scenarios">
+    <div class="sc hero">
+      <div class="k">Dagens rate</div>
+      <div class="n">500–700</div>
+      <div class="u">varme leads / år</div>
+      <div class="d">1,82 leads/profil · ~1 010 leads totalt</div>
+    </div>
+    <div class="sc">
+      <div class="k">Med Meglerpromo · moderat</div>
+      <div class="n">650–900</div>
+      <div class="u">varme leads / år</div>
+      <div class="d">+25 % leads/profil · ~1 260 leads totalt</div>
+    </div>
+    <div class="sc">
+      <div class="k">Med Meglerpromo · ambisiøst</div>
+      <div class="n">800–1 100</div>
+      <div class="u">varme leads / år</div>
+      <div class="d">+50 % leads/profil · ~1 510 leads totalt</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Kilde: FINN meglerprofil-API · 19. aug 2025 – 19. aug 2026 · Sitater anonymisert · Empirisk rate 1,82 leads/profil/år bekreftet hos både EM1 og Aktiv
+</footer>
+
+</div>
+</body>
+</html>
